@@ -1,0 +1,12 @@
+# Pessoas autorizadas a usar o Fluxo (além das que estão no Secret
+# ALLOWED_EMAILS, que sempre têm acesso).
+#
+# Uma linha por pessoa, com o CÓDIGO do e-mail (nunca o e-mail em si).
+# Gere o código em: https://eduardo712-java.github.io/fluxo-app/codigo.html
+#
+# Pode escrever um apelido depois do código, com # na frente. Exemplo:
+#   0123abcd...(64 letras e números)   # Maria
+#
+# Para tirar alguém, apague a linha da pessoa.
+# As mudanças valem em até ~5 minutos, sem precisar de versão nova.
+

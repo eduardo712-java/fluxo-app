@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Liberar acesso</title>
+<meta name="description" content="Gera o código de um e-mail para liberar o acesso ao Fluxo.">
+<link rel="stylesheet" href="style.css">
+<style>
+  label { display:block; font-weight:600; margin:24px 0 8px; }
+  input { width:100%; padding:14px; border-radius:8px; border:1px solid #2E2E36; background:#16161B; color:var(--text); font-size:16px; }
+  input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .code { font-family:ui-monospace,Consolas,monospace; font-size:14px; word-break:break-all; background:#000; border:1px solid #2E2E36; border-radius:8px; padding:14px; margin:8px 0 0; min-height:24px; }
+  button.btn { border:0; cursor:pointer; font-size:16px; }
+  ol li { margin:6px 0; }
+  .ok { color:#06D6A0; font-size:14px; margin-left:8px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="logo" href="./">FLUXO</a>
+    <nav><a href="./">Início</a></nav>
+  </header>
+
+  <h1>Liberar acesso</h1>
+  <p>Gere o código do e-mail Google da pessoa e coloque no arquivo de autorizados.
+  O e-mail não sai do seu aparelho: o código é calculado aqui mesmo, no navegador.</p>
+
+  <label for="email">E-mail da pessoa</label>
+  <input id="email" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="pessoa@gmail.com">
+
+  <label for="name">Apelido (opcional, para você saber de quem é a linha)</label>
+  <input id="name" type="text" autocomplete="off" placeholder="Maria">
+
+  <label>Linha para colar</label>
+  <div class="code" id="out">Digite um e-mail acima.</div>
+  <button class="btn" id="copy" type="button" disabled>Copiar linha</button><span class="ok" id="copied"></span>
+
+  <div class="card">
+    <h2 style="margin-top:0">Depois de copiar</h2>
+    <ol>
+      <li>Abra o arquivo: <a class="btn alt" href="https://github.com/eduardo712-java/fluxo-app/edit/main/autorizados.txt">Editar autorizados.txt</a></li>
+      <li>Cole a linha no fim do arquivo (numa linha nova).</li>
+      <li>Toque em <strong>Commit changes…</strong> e depois em <strong>Commit changes</strong> de novo.</li>
+      <li>Em até uns 5 minutos a pessoa já consegue entrar. Não precisa de versão nova.</li>
+    </ol>
+    <p class="muted">Para tirar o acesso de alguém, apague a linha da pessoa no mesmo arquivo.</p>
+  </div>
+
+  <footer class="muted"><a href="./">Voltar ao início</a></footer>
+</main>
+<script>
+  const email = document.getElementById('email');
+  const name = document.getElementById('name');
+  const out = document.getElementById('out');
+  const copy = document.getElementById('copy');
+  const copied = document.getElementById('copied');
+  let line = '';
+
+  async function update() {
+    copied.textContent = '';
+    const e = email.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)) {
+      line = '';
+      out.textContent = e ? 'E-mail incompleto…' : 'Digite um e-mail acima.';
+      copy.disabled = true;
+      return;
+    }
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(e));
+    const hex = Array.from(new Uint8Array(buf), b => b.toString(16).padStart(2, '0')).join('');
+    const n = name.value.replace(/[\r\n#]/g, ' ').trim();
+    line = n ? hex + '  # ' + n : hex;
+    out.textContent = line;
+    copy.disabled = false;
+  }
+
+  email.addEventListener('input', update);
+  name.addEventListener('input', update);
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(line);
+    } catch (_) {
+      const r = document.createRange();
+      r.selectNodeContents(out);
+      const s = getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+      document.execCommand('copy');
+    }
+    copied.textContent = 'Copiado!';
+  });
+</script>
+</body>
+</html>
