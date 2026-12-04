@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Convite Fluxo</title>
+<meta name="description" content="Você foi convidado para usar o Fluxo.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .code { font-family:ui-monospace,Consolas,monospace; font-size:34px; font-weight:800; letter-spacing:3px; text-align:center; background:#000; border:1px solid #2E2E36; border-radius:12px; padding:18px; margin:16px 0 8px; }
+  ol { padding-left:22px; }
+  ol li { margin:12px 0; }
+  button.btn { border:0; cursor:pointer; font-size:16px; }
+  .ok { color:#06D6A0; font-size:14px; margin-left:8px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="logo" href="./">FLUXO</a>
+  </header>
+
+  <div id="valid">
+    <h1>Você foi convidado! 🎬</h1>
+    <p>Este é o seu convite para o Fluxo. Ele vale para <strong>uma conta só</strong> e vence em
+    <strong>7 dias</strong>.</p>
+
+    <div class="code" id="code"></div>
+    <button class="btn" id="copy" type="button">Copiar convite</button><span class="ok" id="copied"></span>
+
+    <div class="card">
+      <h2 style="margin-top:0">Como entrar</h2>
+      <ol>
+        <li><strong>Baixe o app</strong> e instale:
+          <br><a class="btn" href="https://github.com/eduardo712-java/fluxo-app/releases/latest">Baixar o Fluxo</a>
+          <br><span class="muted">Celular: o arquivo que termina em <code>android-arm64.apk</code>.
+          PC: o arquivo <code>.zip</code> (extraia e abra <code>Fluxo.exe</code>).</span></li>
+        <li>Abra o app e toque em <strong>Entrar com Google</strong>.</li>
+        <li>Quando aparecer <strong>"Você tem um convite?"</strong>, toque no ícone de
+          <strong>colar</strong> (o convite já foi copiado com o botão acima) e depois em
+          <strong>Entrar com o convite</strong>. Se preferir, digite o código.</li>
+      </ol>
+      <p class="muted">Depois disso você não precisa mais do convite: é só entrar com a mesma
+      conta Google em qualquer aparelho.</p>
+    </div>
+  </div>
+
+  <div id="invalid" class="hidden">
+    <h1>Convite incompleto</h1>
+    <p>O link deste convite parece estar cortado. Peça para quem te convidou mandar o link de novo.</p>
+  </div>
+
+  <footer class="muted"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></footer>
+</main>
+<script>
+  const raw = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (raw.length !== 8) {
+    document.getElementById('valid').classList.add('hidden');
+    document.getElementById('invalid').classList.remove('hidden');
+  } else {
+    const code = raw.slice(0, 4) + '-' + raw.slice(4);
+    document.getElementById('code').textContent = code;
+    const link = location.origin + location.pathname + '#' + code;
+    document.getElementById('copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(link);
+      } catch (_) {
+        const t = document.createElement('textarea');
+        t.value = link;
+        document.body.appendChild(t);
+        t.select();
+        document.execCommand('copy');
+        t.remove();
+      }
+      document.getElementById('copied').textContent = 'Copiado!';
+    });
+  }
+</script>
+</body>
+</html>
