@@ -23,13 +23,11 @@
 
   <div class="card">
     <h2 style="margin-top:0">Baixar</h2>
-    <p>Abra a página da versão mais recente e baixe o arquivo do seu aparelho:</p>
-    <a class="btn" href="https://github.com/eduardo712-java/fluxo-app/releases/latest">Baixar a versão mais recente</a>
-    <ul>
-      <li><strong>Celular Android:</strong> o arquivo que termina em <code>android-arm64.apk</code>
-        (celulares antigos: <code>android-arm32.apk</code>). Ao abrir, permita instalar apps desta fonte.</li>
-      <li><strong>Windows:</strong> o arquivo <code>.zip</code>. Extraia numa pasta e abra <code>Fluxo.exe</code>.</li>
-    </ul>
+    <a class="btn" id="dl" style="display:block;text-align:center;font-size:19px;padding:16px"
+       href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-android.apk">Baixar o Fluxo para Android</a>
+    <p class="muted" id="how">Toque no botão, abra o arquivo baixado e toque em <strong>Instalar</strong>
+      (permita "instalar apps desconhecidos" se o celular pedir). Para atualizar, é só instalar por cima.</p>
+    <p class="muted"><a id="other" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-windows.zip">Baixar para Windows</a></p>
   </div>
 
   <h2>Como funciona o acesso</h2>
@@ -40,5 +38,19 @@
 
   <footer class="muted">Fluxo · projeto particular, sem fins lucrativos.</footer>
 </main>
+<script>
+  // No PC, o botão principal baixa a versão do Windows.
+  if (!/Android/i.test(navigator.userAgent)) {
+    const base = 'https://github.com/eduardo712-java/fluxo-app/releases/latest/download/';
+    const dl = document.getElementById('dl'), other = document.getElementById('other');
+    dl.href = base + 'Fluxo-windows.zip';
+    dl.textContent = 'Baixar o Fluxo para Windows';
+    document.getElementById('how').innerHTML =
+      'Extraia o arquivo .zip numa pasta e abra o <strong>Fluxo.exe</strong>. ' +
+      'Para atualizar, feche o app e extraia a versão nova por cima.';
+    other.href = base + 'Fluxo-android.apk';
+    other.textContent = 'Baixar para Android';
+  }
+</script>
 </body>
 </html>
