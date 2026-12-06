@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Entrando no Fluxo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .center { text-align:center; padding-top:12vh; }
+  .center p { font-size:18px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<main class="center">
+  <div class="logo" style="font-size:40px">FLUXO</div>
+  <div id="ok">
+    <h1>Pronto! Voltando para o Fluxo…</h1>
+    <p class="muted">Se o app não abrir sozinho, toque no botão:</p>
+    <p><a class="btn" id="back" href="#">Voltar para o Fluxo</a></p>
+  </div>
+  <div id="none" class="hidden">
+    <h1>Página do login do Fluxo</h1>
+    <p class="muted">Ela é usada só quando você entra no app com a conta Google.</p>
+    <p><a class="btn" href="./">Ir para o início</a></p>
+  </div>
+</main>
+<script>
+  // O Google devolve ?state=…&code=… para cá; o app (Android) recebe os
+  // mesmos parâmetros pelo link fluxo://login e termina o login sozinho.
+  const q = location.search;
+  const p = new URLSearchParams(q);
+  if (!p.has('code') && !p.has('error')) {
+    document.getElementById('ok').classList.add('hidden');
+    document.getElementById('none').classList.remove('hidden');
+  } else {
+    const android = /Android/i.test(navigator.userAgent);
+    const url = android
+      ? 'intent://login' + q + '#Intent;scheme=fluxo;package=app.fluxo.fluxo;end'
+      : 'fluxo://login' + q;
+    document.getElementById('back').href = url;
+    setTimeout(() => { location.href = url; }, 150);
+  }
+</script>
+</body>
+</html>
