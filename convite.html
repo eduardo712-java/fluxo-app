@@ -8,11 +8,12 @@
 <meta name="description" content="Você foi convidado para usar o Fluxo.">
 <link rel="stylesheet" href="style.css">
 <style>
-  .code { font-family:ui-monospace,Consolas,monospace; font-size:34px; font-weight:800; letter-spacing:3px; text-align:center; background:#000; border:1px solid #2E2E36; border-radius:12px; padding:18px; margin:16px 0 8px; }
+  .code { font-family:ui-monospace,Consolas,monospace; font-size:22px; font-weight:800; letter-spacing:2px; }
   ol { padding-left:22px; }
-  ol li { margin:12px 0; }
+  ol li { margin:10px 0; }
+  .big { display:block; text-align:center; font-size:19px; padding:16px; margin:18px 0 8px; border:0; cursor:pointer; width:100%; box-sizing:border-box; }
   button.btn { border:0; cursor:pointer; font-size:16px; }
-  .ok { color:#06D6A0; font-size:14px; margin-left:8px; }
+  .ok { color:#06D6A0; font-size:14px; }
   .hidden { display:none; }
 </style>
 </head>
@@ -24,27 +25,40 @@
 
   <div id="valid">
     <h1>Você foi convidado! 🎬</h1>
-    <p>Este é o seu convite para o Fluxo. Ele vale para <strong>uma conta só</strong> e vence em
-    <strong>7 dias</strong>.</p>
+    <p>O convite vale para <strong>uma conta Google</strong> e vence em <strong>7 dias</strong>.</p>
 
-    <div class="code" id="code"></div>
-    <button class="btn" id="copy" type="button">Copiar convite</button><span class="ok" id="copied"></span>
-
-    <div class="card">
-      <h2 style="margin-top:0">Como entrar</h2>
-      <ol>
-        <li><strong>Baixe o app</strong> e instale:
-          <br><a class="btn" href="https://github.com/eduardo712-java/fluxo-app/releases/latest">Baixar o Fluxo</a>
-          <br><span class="muted">Celular: o arquivo que termina em <code>android-arm64.apk</code>.
-          PC: o arquivo <code>.zip</code> (extraia e abra <code>Fluxo.exe</code>).</span></li>
-        <li>Abra o app e toque em <strong>Entrar com Google</strong>.</li>
-        <li>Quando aparecer <strong>"Você tem um convite?"</strong>, toque no ícone de
-          <strong>colar</strong> (o convite já foi copiado com o botão acima) e depois em
-          <strong>Entrar com o convite</strong>. Se preferir, digite o código.</li>
-      </ol>
-      <p class="muted">Depois disso você não precisa mais do convite: é só entrar com a mesma
-      conta Google em qualquer aparelho.</p>
+    <!-- Celular Android -->
+    <div id="android" class="hidden">
+      <a class="btn big" id="go" href="#">Entrar no Fluxo</a>
+      <div class="ok" id="copied"></div>
+      <div class="card">
+        <ol>
+          <li>Toque em <strong>Entrar no Fluxo</strong>. Se o app ainda não estiver instalado, o
+            download começa: abra o arquivo e toque em <strong>Instalar</strong> (permita
+            "instalar apps desconhecidos" se o celular pedir).</li>
+          <li>Abra o Fluxo e toque em <strong>Entrar com Google</strong>.</li>
+          <li>Escolha sua conta e toque em <strong>Continuar</strong>. Pronto: o convite é usado
+            sozinho.</li>
+        </ol>
+      </div>
     </div>
+
+    <!-- Computador -->
+    <div id="pc" class="hidden">
+      <a class="btn big" id="dl" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-windows.zip">Baixar o Fluxo para Windows</a>
+      <div class="ok" id="copied2"></div>
+      <div class="card">
+        <ol>
+          <li>Clique em <strong>Baixar</strong> (o convite é copiado junto).</li>
+          <li>Extraia o arquivo .zip numa pasta e abra o <strong>Fluxo.exe</strong>.</li>
+          <li>Clique em <strong>Entrar com Google</strong>, escolha sua conta e clique em
+            <strong>Continuar</strong>. Pronto: o convite é usado sozinho.</li>
+        </ol>
+      </div>
+    </div>
+
+    <p class="muted">Se o app pedir o código do convite: <span class="code" id="code"></span>
+      <button class="btn" id="copy" type="button" style="padding:6px 12px;font-size:14px">Copiar</button></p>
   </div>
 
   <div id="invalid" class="hidden">
@@ -56,14 +70,17 @@
 </main>
 <script>
   const raw = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const show = (id) => document.getElementById(id).classList.remove('hidden');
   if (raw.length !== 8) {
     document.getElementById('valid').classList.add('hidden');
-    document.getElementById('invalid').classList.remove('hidden');
+    show('invalid');
   } else {
     const code = raw.slice(0, 4) + '-' + raw.slice(4);
-    document.getElementById('code').textContent = code;
     const link = location.origin + location.pathname + '#' + code;
-    document.getElementById('copy').addEventListener('click', async () => {
+    document.getElementById('code').textContent = code;
+
+    // Copia o convite: o app o encontra sozinho depois do login.
+    async function copy(msgId) {
       try {
         await navigator.clipboard.writeText(link);
       } catch (_) {
@@ -71,11 +88,31 @@
         t.value = link;
         document.body.appendChild(t);
         t.select();
-        document.execCommand('copy');
+        try { document.execCommand('copy'); } catch (_) {}
         t.remove();
       }
-      document.getElementById('copied').textContent = 'Copiado!';
-    });
+      if (msgId) document.getElementById(msgId).textContent = 'Convite copiado ✓';
+    }
+    document.getElementById('copy').addEventListener('click', () => copy());
+
+    if (/Android/i.test(navigator.userAgent)) {
+      show('android');
+      const apk = 'https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-android.apk';
+      // App instalado: abre direto com o convite. Sem o app: baixa o APK.
+      const intent = 'intent://convite?c=' + code +
+        '#Intent;scheme=fluxo;package=app.fluxo.fluxo;S.browser_fallback_url=' +
+        encodeURIComponent(apk) + ';end';
+      const go = document.getElementById('go');
+      go.href = intent;
+      go.addEventListener('click', async (e) => {
+        e.preventDefault();
+        await copy('copied');
+        location.href = intent;
+      });
+    } else {
+      show('pc');
+      document.getElementById('dl').addEventListener('click', () => copy('copied2'));
+    }
   }
 </script>
 </body>
