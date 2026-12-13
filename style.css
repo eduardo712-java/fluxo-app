@@ -16,3 +16,8 @@ p, li { color:#D6D6DC; }
 .btn { display:inline-block; background:#fff; color:#000; font-weight:700; padding:12px 22px; border-radius:6px; text-decoration:none; margin:8px 8px 0 0; }
 .btn.alt { background:#2A2A31; color:var(--text); }
 footer { margin-top:48px; padding-top:16px; border-top:1px solid #222228; }
+.warn { background:#3A2A06; border:1px solid #B07A00; border-radius:12px; padding:14px 16px; margin:20px 0; color:#FFE3A3; }
+.warn strong { color:#FFD166; }
+.ref { background:#10261C; border:1px solid #1F7A52; border-radius:12px; padding:14px 16px; margin:20px 0; }
+.ref .code { font-size:26px; font-weight:900; letter-spacing:1px; color:#fff; }
+.hidden { display:none; }
