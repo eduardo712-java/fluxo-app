@@ -43,7 +43,7 @@
       (permita "instalar apps desconhecidos" se o celular pedir). Para atualizar, é só instalar por cima.</p>
     <p class="muted">Problema para instalar? Veja o <a href="instalar.html">passo a passo</a>.
       <strong>Não funciona em iPhone.</strong></p>
-    <p class="muted"><a id="other" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-windows.zip">Baixar para Windows</a></p>
+    <p class="muted"><a id="other" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-windows-instalador.exe">Baixar para Windows</a></p>
   </div>
 
   <h2>Como funciona o acesso</h2>
@@ -87,8 +87,9 @@
     dl.href = base + 'Fluxo-windows.zip';
     dl.textContent = 'Baixar o Fluxo para Windows';
     document.getElementById('how').innerHTML =
-      'Extraia o arquivo .zip numa pasta e abra o <strong>Fluxo.exe</strong>. ' +
-      'Para atualizar, feche o app e extraia a versão nova por cima.';
+      'Abra o arquivo baixado e clique em <strong>Instalar</strong>. Se aparecer ' +
+      '"O Windows protegeu o computador", clique em <strong>Mais informações → ' +
+      'Executar assim mesmo</strong>. Para atualizar, o próprio app avisa.';
     other.href = base + 'Fluxo-android.apk';
     other.textContent = 'Baixar para Android';
   }
