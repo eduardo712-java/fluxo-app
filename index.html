@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fluxo</title>
-<meta name="description" content="Fluxo: app de streaming para Android e Windows, compatível com addons do Stremio.">
+<title>CineUnlimited</title>
+<meta name="description" content="CineUnlimited: app de streaming para Android e Windows, compatível com addons do Stremio.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header>
-    <a class="logo" href="./">FLUXO</a>
+    <a class="logo" href="./">CINEUNLIMITED</a>
     <nav>
       <a href="instalar.html">Como instalar</a>
       <a href="privacidade.html">Privacidade</a>
@@ -18,13 +18,14 @@
     </nav>
   </header>
 
-  <h1>Fluxo</h1>
+  <h1>CineUnlimited</h1>
+  <p class="muted">O novo nome do Fluxo.</p>
   <p>App de streaming para <strong>Android</strong> e <strong>Windows</strong>, compatível com os
   addons do Stremio. <strong>Comece de graça</strong> (30 minutos por dia, até 720p) e assine
   quando quiser: R$ 25 por 30 dias, pago por Pix ou cartão.</p>
 
   <div class="warn" id="apple">
-    <strong>⚠ Não funciona em iPhone, iPad nem Mac.</strong> O Fluxo funciona só em celulares e
+    <strong>⚠ Não funciona em iPhone, iPad nem Mac.</strong> O CineUnlimited funciona só em celulares e
     tablets <strong>Android</strong> e em computadores <strong>Windows</strong>. Se você só tem
     aparelhos da Apple, não assine.
   </div>
@@ -39,12 +40,12 @@
   <div class="card" id="download">
     <h2 style="margin-top:0">Baixar</h2>
     <a class="btn" id="dl" style="display:block;text-align:center;font-size:19px;padding:16px"
-       href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-android.apk">Baixar o Fluxo para Android</a>
+       href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/CineUnlimited-android.apk">Baixar o CineUnlimited para Android</a>
     <p class="muted" id="how">Toque no botão, abra o arquivo baixado e toque em <strong>Instalar</strong>
       (permita "instalar apps desconhecidos" se o celular pedir). Para atualizar, é só instalar por cima.</p>
     <p class="muted">Problema para instalar? Veja o <a href="instalar.html">passo a passo</a>.
       <strong>Não funciona em iPhone.</strong></p>
-    <p class="muted"><a id="other" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-windows-instalador.exe">Baixar para Windows</a></p>
+    <p class="muted"><a id="other" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/CineUnlimited-windows-instalador.exe">Baixar para Windows</a></p>
   </div>
 
   <h2>Como funciona o acesso</h2>
@@ -62,7 +63,7 @@
   todos os aparelhos.</p>
   <p>Veja a <a href="privacidade.html">Política de Privacidade</a> e os <a href="termos.html">Termos de Uso</a>.</p>
 
-  <footer class="muted">Fluxo</footer>
+  <footer class="muted">CineUnlimited</footer>
 </main>
 <script>
   // Link do revendedor: ...fluxo-app/?r=CODIGO. Ao baixar, o link vai para a
@@ -83,8 +84,8 @@
     (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
   if (apple) {
     const box = document.getElementById('apple');
-    box.innerHTML = '<strong>⚠ Este aparelho é da Apple: o Fluxo não funciona nele.</strong> ' +
-      'O Fluxo funciona só em celulares e tablets Android e em computadores Windows. ' +
+    box.innerHTML = '<strong>⚠ Este aparelho é da Apple: o CineUnlimited não funciona nele.</strong> ' +
+      'O CineUnlimited funciona só em celulares e tablets Android e em computadores Windows. ' +
       'Se você só tem aparelhos da Apple, não assine.';
     document.getElementById('download').classList.add('hidden');
     document.getElementById('ref').classList.add('hidden');
@@ -93,13 +94,13 @@
   if (!/Android/i.test(navigator.userAgent)) {
     const base = 'https://github.com/eduardo712-java/fluxo-app/releases/latest/download/';
     const dl = document.getElementById('dl'), other = document.getElementById('other');
-    dl.href = base + 'Fluxo-windows-instalador.exe';
-    dl.textContent = 'Baixar o Fluxo para Windows';
+    dl.href = base + 'CineUnlimited-windows-instalador.exe';
+    dl.textContent = 'Baixar o CineUnlimited para Windows';
     document.getElementById('how').innerHTML =
       'Abra o arquivo baixado e clique em <strong>Instalar</strong>. Se aparecer ' +
       '"O Windows protegeu o computador", clique em <strong>Mais informações → ' +
       'Executar assim mesmo</strong>. Para atualizar, o próprio app avisa.';
-    other.href = base + 'Fluxo-android.apk';
+    other.href = base + 'CineUnlimited-android.apk';
     other.textContent = 'Baixar para Android';
   }
 </script>
