@@ -22,14 +22,27 @@
   <p>App de streaming para <strong>Android</strong> e <strong>Windows</strong>, compatível com os
   addons do Stremio. Uso particular, apenas para pessoas convidadas.</p>
 
-  <div class="card">
+  <div class="warn" id="apple">
+    <strong>⚠ Não funciona em iPhone, iPad nem Mac.</strong> O Fluxo funciona só em celulares e
+    tablets <strong>Android</strong> e em computadores <strong>Windows</strong>. Se você só tem
+    aparelhos da Apple, não assine.
+  </div>
+
+  <div class="ref hidden" id="ref">
+    <div class="muted">Você foi indicado por um revendedor. Código:</div>
+    <div class="code" id="refcode"></div>
+    <div class="muted">Baixe pelo botão abaixo: ao criar a conta no app, o código já aparece
+      preenchido. Se não aparecer, digite-o no campo <strong>"Código do revendedor"</strong>.</div>
+  </div>
+
+  <div class="card" id="download">
     <h2 style="margin-top:0">Baixar</h2>
     <a class="btn" id="dl" style="display:block;text-align:center;font-size:19px;padding:16px"
        href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-android.apk">Baixar o Fluxo para Android</a>
     <p class="muted" id="how">Toque no botão, abra o arquivo baixado e toque em <strong>Instalar</strong>
       (permita "instalar apps desconhecidos" se o celular pedir). Para atualizar, é só instalar por cima.</p>
     <p class="muted">Problema para instalar? Veja o <a href="instalar.html">passo a passo</a>.
-      Não funciona em iPhone.</p>
+      <strong>Não funciona em iPhone.</strong></p>
     <p class="muted"><a id="other" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/Fluxo-windows.zip">Baixar para Windows</a></p>
   </div>
 
@@ -42,6 +55,30 @@
   <footer class="muted">Fluxo · projeto particular, sem fins lucrativos.</footer>
 </main>
 <script>
+  // Link do revendedor: ...fluxo-app/?r=CODIGO. Ao baixar, o link vai para a
+  // área de transferência e o app preenche o código ao criar a conta.
+  const code = (new URLSearchParams(location.search).get('r') || '')
+    .toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  if (code.length >= 3) {
+    document.getElementById('ref').classList.remove('hidden');
+    document.getElementById('refcode').textContent = code;
+    const copy = () => {
+      try { navigator.clipboard.writeText(location.origin + location.pathname + '?r=' + code); } catch (e) {}
+    };
+    for (const id of ['dl', 'other']) document.getElementById(id).addEventListener('click', copy);
+  }
+  // iPhone/iPad/Mac: não oferece o download.
+  const ua = navigator.userAgent;
+  const apple = /iPhone|iPad|iPod/i.test(ua) ||
+    (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (apple) {
+    const box = document.getElementById('apple');
+    box.innerHTML = '<strong>⚠ Este aparelho é da Apple: o Fluxo não funciona nele.</strong> ' +
+      'O Fluxo funciona só em celulares e tablets Android e em computadores Windows. ' +
+      'Se você só tem aparelhos da Apple, não assine.';
+    document.getElementById('download').classList.add('hidden');
+    document.getElementById('ref').classList.add('hidden');
+  }
   // No PC, o botão principal baixa a versão do Windows.
   if (!/Android/i.test(navigator.userAgent)) {
     const base = 'https://github.com/eduardo712-java/fluxo-app/releases/latest/download/';
