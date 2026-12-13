@@ -21,3 +21,8 @@ footer { margin-top:48px; padding-top:16px; border-top:1px solid #222228; }
 .ref { background:#10261C; border:1px solid #1F7A52; border-radius:12px; padding:14px 16px; margin:20px 0; }
 .ref .code { font-size:26px; font-weight:900; letter-spacing:1px; color:#fff; }
 .hidden { display:none; }
+
+table.plans{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:15px}
+table.plans th,table.plans td{text-align:left;padding:8px 6px;border-bottom:1px solid #2a2a33}
+table.plans th{font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+table.plans td:first-child{color:#a9a9b3}
