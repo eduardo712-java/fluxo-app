@@ -60,8 +60,8 @@
     <tr><td>Aparelhos</td><td>1</td><td>Até 3</td></tr>
     <tr><td>Assistir na TV</td><td>Sim</td><td>Sim</td></tr>
   </table>
-  <p>Cada conta tem seu próprio "Continuar assistindo", "Minha lista" e histórico, iguais em
-  todos os aparelhos.</p>
+  <p>Cada conta pode ter até 5 perfis, com a mesma assinatura. Cada perfil tem seu próprio
+  "Continuar assistindo", "Minha lista" e histórico, iguais em todos os aparelhos.</p>
   <p>Veja a <a href="privacidade.html">Política de Privacidade</a> e os <a href="termos.html">Termos de Uso</a>.</p>
 
   <footer class="muted">CineUnlimited · Dúvidas ou problemas: <a href="mailto:suporte.cineunlimited@gmail.com">suporte.cineunlimited@gmail.com</a></footer>
@@ -78,6 +78,8 @@
       try { navigator.clipboard.writeText(location.origin + location.pathname + '?r=' + code); } catch (e) {}
     };
     for (const id of ['dl', 'other']) document.getElementById(id).addEventListener('click', copy);
+    // o passo a passo também tem botão de baixar: leva o código junto
+    for (const a of document.querySelectorAll('a[href="instalar.html"]')) a.href = 'instalar.html?r=' + code;
   }
   // iPhone/iPad/Mac: não oferece o download.
   const ua = navigator.userAgent;

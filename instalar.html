@@ -32,6 +32,13 @@
   </header>
 
   <h1>Como instalar o CineUnlimited</h1>
+  <div class="ref hidden" id="ref">
+    <div class="muted">Você foi indicado por um revendedor. Código:</div>
+    <div class="code" id="refcode"></div>
+    <div class="muted">Ao criar a conta no app, o código já aparece preenchido. Se não aparecer,
+      digite-o no campo <strong>"Código do revendedor"</strong>.</div>
+  </div>
+
   <p>Escolha o seu aparelho:</p>
   <div class="pick" id="pick">
     <button type="button" data-p="android">Android</button>
@@ -157,6 +164,20 @@
   <footer class="muted">Não conseguiu instalar? Escreva para <a href="mailto:suporte.cineunlimited@gmail.com">suporte.cineunlimited@gmail.com</a> e diga o modelo do seu aparelho.<br><a href="./">Voltar ao início</a></footer>
 </main>
 <script>
+  // Link do revendedor (?r=CODIGO), igual ao da página inicial.
+  const code = (new URLSearchParams(location.search).get('r') || '')
+    .toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  if (code.length >= 3) {
+    document.getElementById('ref').classList.remove('hidden');
+    document.getElementById('refcode').textContent = code;
+    const link = location.origin + location.pathname.replace(/[^/]*$/, '') + '?r=' + code;
+    for (const a of document.querySelectorAll('a[href*="/releases/"], #arm32')) {
+      a.addEventListener('click', () => {
+        try { navigator.clipboard.writeText(link); } catch (e) {}
+      });
+    }
+    for (const a of document.querySelectorAll('a[href="./"]')) a.href = './?r=' + code;
+  }
   // Mostra só o aparelho escolhido. Sem JavaScript, a página mostra todos.
   const ids = ['android', 'windows', 'iphone'];
   const pick = (id) => {
