@@ -7,8 +7,17 @@
 <meta name="description" content="Passo a passo para instalar o CineUnlimited no Android e no Windows.">
 <link rel="stylesheet" href="style.css">
 <style>
-  ol li, ul li { margin:6px 0; }
-  .tag { display:inline-block; font-size:13px; font-weight:700; background:#2A2A31; padding:3px 8px; border-radius:4px; }
+  .pick { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+  .pick button { flex:1 1 100px; font:inherit; font-weight:700; color:var(--text); background:#2A2A31; border:2px solid transparent; border-radius:8px; padding:12px 10px; cursor:pointer; }
+  .pick button[aria-pressed="true"] { border-color:#fff; background:var(--card); }
+  .steps { list-style:none; padding:0; counter-reset:s; }
+  .steps > li { counter-increment:s; position:relative; padding:4px 0 14px 48px; }
+  .steps > li::before { content:counter(s); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:#E5383B; color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .steps .muted { display:block; margin-top:4px; }
+  details { border-top:1px solid #2A2A31; padding:12px 0; }
+  summary { cursor:pointer; font-weight:700; }
+  details li { margin:8px 0; }
+  .hidden { display:none; }
 </style>
 </head>
 <body>
@@ -22,73 +31,152 @@
   </header>
 
   <h1>Como instalar o CineUnlimited</h1>
-  <p>O CineUnlimited funciona em celulares e tablets <strong>Android</strong> e em computadores
-  <strong>Windows</strong>.</p>
-  <div class="warn"><strong>⚠ Não funciona em iPhone, iPad nem Mac.</strong> Se você só tem
-    aparelhos da Apple, não assine.</div>
+  <p>Escolha o seu aparelho:</p>
+  <div class="pick" id="pick">
+    <button type="button" data-p="android">Android</button>
+    <button type="button" data-p="windows">Windows</button>
+    <button type="button" data-p="iphone">iPhone e Mac</button>
+  </div>
 
   <div class="card" id="android">
     <h2 style="margin-top:0">Android</h2>
-    <ol>
-      <li>No celular, baixe o app:
-        <a href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/CineUnlimited-android.apk">Baixar o CineUnlimited para Android</a>.</li>
-      <li>Abra o arquivo baixado e toque em <strong>Instalar</strong>.</li>
-      <li>Se o celular pedir para <strong>permitir apps desta fonte</strong> (ou "instalar apps
-        desconhecidos"), toque em <strong>Configurações</strong>, ative a opção e volte.</li>
-      <li>Se aparecer um aviso do <strong>Play Protect</strong>, toque em
-        <strong>Mais detalhes → Instalar mesmo assim</strong>.</li>
+    <p><a class="btn" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/CineUnlimited-android.apk">Baixar para Android</a></p>
+    <ol class="steps">
+      <li><strong>Abra o arquivo baixado</strong>
+        <span class="muted">Toque no aviso de download concluído ou procure na pasta Downloads. Se o
+        navegador disser que o arquivo pode ser nocivo, veja
+        <a href="#avisos">por que esses avisos aparecem</a>.</span></li>
+      <li><strong>Permita instalar por essa fonte</strong>
+        <span class="muted">Só na primeira vez: toque em <strong>Configurações</strong>, ative
+        <strong>Permitir desta fonte</strong> e volte.</span></li>
+      <li><strong>Toque em Instalar</strong></li>
+      <li><strong>Toque em Abrir e crie a sua conta</strong>
+        <span class="muted">Depois disso, o próprio app avisa quando sai uma versão nova.</span></li>
     </ol>
-    <p>Pronto. Para atualizar, o próprio app avisa quando sai uma versão nova.</p>
 
-    <h3>O celular diz que o app é de um "desenvolvedor não verificado" e não instala?</h3>
-    <p class="muted">Isso só aparece em alguns celulares. Faça uma vez só (os nomes podem mudar um
-    pouco de uma marca para outra):</p>
-    <ol>
-      <li><strong>Ligue as Opções do desenvolvedor:</strong> vá em Configurações →
-        <strong>Sobre o telefone</strong> e toque <strong>7 vezes</strong> em
-        <strong>Número da versão</strong> (na Samsung: Informações do software →
-        <strong>Número de compilação</strong>).</li>
-      <li>Entre em Configurações → Sistema → <strong>Opções do desenvolvedor</strong>
-        (na Samsung, fica no fim das Configurações).</li>
-      <li>Ative <strong>Permitir pacotes não verificados</strong>.</li>
-      <li>Confirme que ninguém está te obrigando a fazer isso e digite o código de desbloqueio do
-        celular.</li>
-      <li><strong>Reinicie</strong> o celular.</li>
-      <li><strong>Espere 24 horas.</strong> <span class="tag">exigência do Google</span></li>
-      <li>Volte no mesmo menu e escolha <strong>Permitir indefinidamente</strong> (ou "Permitir
-        temporariamente", por 7 dias).</li>
-      <li>Confirme que entende os riscos.</li>
-      <li>Abra de novo o arquivo do CineUnlimited: agora aparece <strong>Instalar mesmo assim</strong>.</li>
-    </ol>
+    <h3>Não instalou? Veja o que apareceu</h3>
+    <details>
+      <summary>Samsung: "Bloqueador automático"</summary>
+      <p>Muitos celulares Samsung vêm com uma proteção que bloqueia qualquer app de fora das lojas.</p>
+      <ol>
+        <li>Abra <strong>Configurações → Segurança e privacidade → Bloqueador automático</strong>.</li>
+        <li>Desligue a chave e instale o CineUnlimited.</li>
+        <li><strong>Ligue de novo</strong> depois de instalar.</li>
+      </ol>
+      <p class="muted">Com o bloqueador ligado, o CineUnlimited funciona, mas não atualiza. Quando
+      sair uma versão nova, desligue, atualize e ligue de novo.</p>
+    </details>
+    <details>
+      <summary>Aviso do Play Protect</summary>
+      <p>Se aparecer <strong>Instalar mesmo assim</strong>, toque nessa opção. Em alguns celulares
+      ela fica dentro de <strong>Mais detalhes</strong>.</p>
+    </details>
+    <details id="verificado">
+      <summary>"Desenvolvedor não verificado"</summary>
+      <p>É uma regra nova do Google, e ainda não aparece em todos os celulares. O próprio Google
+      permite liberar, mas é preciso <strong>esperar 24 horas</strong>. Você só faz isso uma vez:</p>
+      <ol>
+        <li>Abra <strong>Configurações → Sobre o telefone</strong> e toque <strong>7 vezes</strong> em
+          <strong>Número da versão</strong>. Na Samsung: Sobre o telefone → Informações do software →
+          <strong>Número de compilação</strong>.</li>
+        <li>Abra <strong>Configurações → Sistema → Opções do desenvolvedor</strong>. Na Samsung, fica
+          no fim das Configurações.</li>
+        <li>Ative <strong>Permitir apps de desenvolvedores não verificados</strong> e siga o que a
+          tela pedir. O celular vai reiniciar.</li>
+        <li><strong>Espere 24 horas</strong>, volte ao mesmo lugar e confirme.</li>
+        <li>Escolha <strong>indefinidamente</strong>. Com a opção de 7 dias, o app deixa de atualizar
+          quando o prazo acaba.</li>
+        <li>Abra o arquivo de novo e toque em <strong>Instalar mesmo assim</strong>.</li>
+      </ol>
+      <p class="muted">O app do seu banco reclamou das Opções do desenvolvedor? Depois de liberar, você
+      pode desligá-las: a permissão continua valendo. Os nomes podem mudar um pouco de uma marca para
+      outra. Veja também a
+      <a href="https://support.google.com/android/answer/17588095?hl=pt-BR">explicação do Google</a>.</p>
+    </details>
+    <details>
+      <summary>"App não instalado" ou "não é compatível"</summary>
+      <p>Alguns celulares mais antigos ou mais simples precisam de outro arquivo:
+      <a id="arm32" href="https://github.com/eduardo712-java/fluxo-app/releases/latest">baixar a versão
+      para celulares antigos</a><span id="arm32how"> (o arquivo que termina em
+      <strong>android-arm32.apk</strong>)</span>.</p>
+      <p class="muted">Confira também se há espaço livre no celular.</p>
+    </details>
+    <p class="muted">Precisa de Android 7 ou mais novo.</p>
   </div>
 
   <div class="card" id="windows">
     <h2 style="margin-top:0">Windows</h2>
-    <ol>
-      <li>No computador, baixe o instalador:
-        <a href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/CineUnlimited-windows-instalador.exe">Baixar o CineUnlimited para Windows</a>.</li>
-      <li>Abra o arquivo baixado (<strong>CineUnlimited-windows-instalador.exe</strong>).</li>
-      <li>Se aparecer a tela azul <strong>"O Windows protegeu o computador"</strong>, clique em
-        <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>. Isso só aparece
-        uma vez, na instalação.</li>
-      <li>Clique em <strong>Instalar</strong> e depois em <strong>Concluir</strong>. O CineUnlimited abre
-        sozinho e ganha um atalho na Área de Trabalho e no Menu Iniciar.</li>
-      <li>Se o Windows perguntar sobre o <strong>firewall</strong>, clique em
-        <strong>Permitir</strong> (é para enviar vídeos para a TV).</li>
+    <p><a class="btn" href="https://github.com/eduardo712-java/fluxo-app/releases/latest/download/CineUnlimited-windows-instalador.exe">Baixar para Windows</a></p>
+    <ol class="steps">
+      <li><strong>Abra o arquivo baixado</strong>
+        <span class="muted">CineUnlimited-windows-instalador.exe, na pasta Downloads.</span></li>
+      <li><strong>Apareceu "O Windows protegeu o computador"?</strong>
+        <span class="muted">Clique em <strong>Mais informações</strong> e depois em
+        <strong>Executar assim mesmo</strong>. <a href="#avisos">Por que isso aparece?</a></span></li>
+      <li><strong>Clique em Instalar e depois em Concluir</strong>
+        <span class="muted">Não precisa de senha de administrador. O app abre sozinho e ganha um atalho
+        na Área de Trabalho.</span></li>
+      <li><strong>Se o Windows perguntar sobre o firewall, clique em Permitir</strong>
+        <span class="muted">É para enviar vídeos para a TV.</span></li>
     </ol>
-    <p class="muted">Não precisa de senha de administrador. Para atualizar, o próprio app avisa
-    quando sai uma versão nova. Para desinstalar: Configurações → Aplicativos → CineUnlimited →
-    Desinstalar.</p>
+    <p class="muted">Precisa de Windows 10 ou 11, de 64 bits. O próprio app avisa quando sai uma versão
+    nova. Para desinstalar: Configurações → Aplicativos → CineUnlimited → Desinstalar.</p>
   </div>
 
   <div class="card" id="iphone">
     <h2 style="margin-top:0">iPhone, iPad e Mac</h2>
-    <p>Por enquanto o CineUnlimited <strong>não funciona</strong> em aparelhos da Apple: a Apple não deixa
-    instalar apps fora da App Store, e o navegador do iPhone não consegue tocar a maioria dos
-    vídeos. Se você tem um computador Windows ou um celular Android, use o CineUnlimited neles.</p>
+    <div class="warn"><strong>⚠ O CineUnlimited não funciona em aparelhos da Apple.</strong> Se você só
+      tem iPhone, iPad ou Mac, não assine.</div>
+    <p>Ainda não temos uma versão para eles. Se você também tem um celular Android ou um computador
+    Windows, pode usar o CineUnlimited neles.</p>
+  </div>
+
+  <div class="card" id="avisos">
+    <h2 style="margin-top:0">Por que aparecem avisos de segurança?</h2>
+    <p>O CineUnlimited é baixado por este site, e não pela Play Store nem pela loja da Microsoft. Além
+    disso, ainda não fizemos o cadastro de desenvolvedor do Google nem compramos o certificado digital
+    usado no Windows. Por isso o aparelho avisa que não conhece quem fez o app.</p>
+    <p>Esses avisos existem para proteger você, então vale ter cuidado:</p>
+    <ul>
+      <li>Baixe o CineUnlimited <strong>só por este site</strong>. Não instale arquivos recebidos por
+        mensagem.</li>
+      <li>Nunca libere apps porque alguém <strong>ligou pedindo</strong>. É um golpe comum. Nós não
+        ligamos nem pedimos a sua senha.</li>
+      <li>Se preferir não liberar, tudo bem: não instale.</li>
+    </ul>
   </div>
 
   <footer class="muted">Não conseguiu instalar? Escreva para <a href="mailto:suporte.cineunlimited@gmail.com">suporte.cineunlimited@gmail.com</a> e diga o modelo do seu aparelho.<br><a href="./">Voltar ao início</a></footer>
 </main>
+<script>
+  // Mostra só o aparelho escolhido. Sem JavaScript, a página mostra todos.
+  const ids = ['android', 'windows', 'iphone'];
+  const pick = (id) => {
+    for (const k of ids) document.getElementById(k).classList.toggle('hidden', k !== id);
+    for (const b of document.querySelectorAll('#pick button')) {
+      b.setAttribute('aria-pressed', String(b.dataset.p === id));
+    }
+  };
+  for (const b of document.querySelectorAll('#pick button')) b.onclick = () => pick(b.dataset.p);
+  const ua = navigator.userAgent;
+  const fromHash = () => {
+    const h = location.hash.slice(1);
+    if (ids.includes(h)) pick(h);
+    if (h === 'verificado') { pick('android'); document.getElementById(h).open = true; }
+  };
+  pick(/iPhone|iPad|iPod|Macintosh/i.test(ua) ? 'iphone' : /Windows/i.test(ua) ? 'windows' : 'android');
+  fromHash();
+  addEventListener('hashchange', fromHash);
+  // Celulares antigos: link direto do arquivo de 32 bits da última versão.
+  fetch('https://api.github.com/repos/eduardo712-java/fluxo-app/releases/latest')
+    .then((r) => r.json())
+    .then((r) => {
+      const f = (r.assets || []).find((x) => x.name.endsWith('-android-arm32.apk'));
+      if (!f) return;
+      document.getElementById('arm32').href = f.browser_download_url;
+      document.getElementById('arm32how').remove();
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>
